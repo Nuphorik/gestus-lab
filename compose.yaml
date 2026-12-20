@@ -1,0 +1,19 @@
+services:
+  db17:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_DB: ${DATABASE_NAME:-gestus}
+      POSTGRES_USER: ${DATABASE_USERNAME:-gestus}
+      POSTGRES_PASSWORD: ${DATABASE_PASSWORD:?Run node bootstrap.js first}
+    ports:
+      - "127.0.0.1:${DATABASE_PORT}:5432"
+    volumes:
+      - db-data-pg17:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${DATABASE_USERNAME:-gestus} -d ${DATABASE_NAME:-gestus}"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+
+volumes:
+  db-data-pg17:

@@ -1,0 +1,318 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@100;200;300;400;500;600;700;800;900&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Inter', sans-serif;
+}
+
+html {
+    margin: 0;
+    padding: 0;
+    height: 100%;
+}
+
+body{
+    height: 100%;
+}
+
+:root {
+    --color-primary: #CDFF3E;
+    --primary-color: #CDFF3E;
+
+    --blue-color: #1D72F2;
+    --red-color: #FF3E3E;
+    --green-color: #CDFF3E;
+
+    --color-text: #000;
+    --text-color: #000;
+    --secondary-text-color: #888888;
+    --selected-secondary-text-color: #000;
+
+    --icon-color: #888888;
+    --selected-icon-color: #000;
+
+    --background-color: #fff;
+    --secondary-background-color: #C7CBD2;
+    --ternary-background-color: #EEEEEE;
+
+    --secondary-button-color:#EEEEEE;
+    --secondary-button-hover-color: #e9e9e9;
+    --secondary-button-active-color: #f8f8f8;
+
+    --card-background-color: #F5F5F5;
+
+    --border-color: #D8D8D8;
+
+    --back-index:-1;
+    --correct-element-index:1;
+    --context-menu-index:2;
+    --overlay-index:5;
+}
+
+*:focus {
+    outline: none;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+    background-color: transparent;
+}
+svg{
+    color: var(--icon-color);
+}
+input{
+    border: none;
+    outline: none;
+    background: none;
+}
+input[type="date"] {
+    cursor: text;
+}
+button {
+    cursor: pointer;
+    border: none;
+    outline: none;
+    background: none;
+}
+
+.error-text {
+    color: var(--red-color);
+    font-size: 16px;
+    font-weight: 500;
+}
+
+.div-header {
+    width: 20%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+
+.no-scroll {
+    overflow: hidden;
+}
+
+.primary-button{
+    border-radius: 14px;
+    outline: none;
+    border: none;
+    color: var(--color-text);
+    font-size: 18px;
+    font-weight: 500;
+    padding: 13px 25px;
+    background: var(--color-primary);
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    svg{
+        color: var(--text-color);
+        margin-right: 5px;
+    }
+}
+
+.primary-checkbox{
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    cursor: pointer;
+    font-size: 17px;
+    font-weight: 500;
+    color: var(--text-color);
+    label{
+        cursor: pointer;
+    }
+    .checkbox{
+        cursor: pointer;
+        appearance: none;
+
+        width: 18px;
+        height: 18px;
+        border-radius: 4px;
+
+        border: 4px solid var(--border-color);
+        &:checked{
+            border-color: var(--primary-color);
+        }
+    }
+}
+.primary-button.blocked{
+    cursor: default;
+    opacity: 0.5;
+}
+
+.secondary-button{
+    font-size: 18px;
+    font-weight: 500;
+    padding: 13px 25px;
+    color: var(--text-color);
+}
+
+.keywords {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    .keyword {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        cursor: default;
+
+
+        padding: 10px;
+        border-radius: 9px;
+        background-color: var(--ternary-background-color);
+        color: var(--secondary-text-color);
+        font-weight: 500;
+        font-size: 14px;
+
+        button {
+            display: flex;
+            align-items: center;
+        }
+
+        svg {
+            color: var(--icon-color);
+        }
+    }
+}
+
+.faded{
+    pointer-events: none;
+    filter: brightness(0.9);
+}
+
+.user-box{
+    display: flex;
+    position: relative;
+    align-items: center;
+}
+
+
+.context-menu{
+    background: var(--background-color);
+    margin-top: 10px;
+    padding: 5px;
+    min-width: 200px;
+    border-radius: 12px;
+    border: 1px solid var(--border-color);
+
+    z-index: var(--context-menu-index);
+
+    .menu-item{
+        width: 100%;
+
+        padding: 15px;
+        gap: 15px;
+        display: flex;
+        white-space: nowrap;
+        align-items: center;
+        justify-content: start;
+        border-radius: 6px;
+
+        cursor: pointer;
+    }
+    .menu-item:hover{
+        background: var(--ternary-background-color);
+    }
+    .menu-item span{
+        font-size: 16px;
+        font-weight: 500;
+    }
+}
+
+.modal-container{
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: rgba(0, 0, 0, 0.5);
+    z-index: var(--overlay-index);
+}
+.primary-input{
+    border: 1px solid var(--border-color);
+    padding: 10px 15px;
+    font-size: 17px;
+    font-weight: 500;
+    border-radius: 14px;
+    &::placeholder{
+        font-weight: 400;
+        font-size: 17px;
+        color: var(--secondary-text-color);
+    }
+}
+
+.modal-box{
+    background: var(--background-color);
+    padding: 25px;
+    border-radius: 20px;
+    width: 700px;
+}
+
+[data-tooltip] {
+    position: relative;
+    z-index: 2;
+}
+
+[data-tooltip]:before,
+[data-tooltip]:after {
+    visibility: hidden;
+    opacity: 0;
+    pointer-events: none;
+    transition: .2s ease-out;
+    transform: translate(-50%, 5px);
+}
+
+[data-tooltip]:before {
+    position: absolute;
+    bottom: 100%;
+    left: 50%;
+    margin-bottom: 5px;
+    padding: 7px;
+    width: auto;
+    border-radius: 3px;
+    background-color: #000;
+    background-color: hsla(0, 0%, 20%, 0.9);
+    color: #fff;
+    content: attr(data-tooltip);
+    text-align: center;
+    font-size: 14px;
+    line-height: 1.2;
+    transition: .2s ease-out;
+    white-space: nowrap;
+}
+
+[data-tooltip]:after {
+    position: absolute;
+    bottom: 100%;
+    left: 50%;
+    width: 0;
+    border-top: 5px solid #000;
+    border-top: 5px solid hsla(0, 0%, 20%, 0.9);
+    border-right: 5px solid transparent;
+    border-left: 5px solid transparent;
+    content: " ";
+    font-size: 0;
+    line-height: 0;
+}
+
+[data-tooltip]:hover:before,
+[data-tooltip]:hover:after {
+    visibility: visible;
+    opacity: 1;
+    transform: translate(-50%, 0)
+}
+[data-tooltip=false]:hover:before,
+[data-tooltip=false]:hover:after {
+    visibility: hidden;
+    opacity: 0;
+}
