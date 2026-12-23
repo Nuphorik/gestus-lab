@@ -117,13 +117,13 @@
       grid-template-columns: repeat(auto-fill, minmax(600px, 1fr));
 
       p{
-         font-size: 18px;
+         font-size: 1.125rem;
          color: var(--secondary-text-color);
       }
 
       h2 {
          font-weight: 600;
-         font-size: 24px;
+         font-size: 1.5rem;
       }
    }
 </style>

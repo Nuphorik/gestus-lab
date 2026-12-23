@@ -40,12 +40,12 @@
       margin-bottom: 20px;
 
       h1 {
-        font-size: 50px;
+        font-size: 3.125rem;
         font-weight: 400;
       }
 
       p {
-        font-size: 20px;
+        font-size: 1.25rem;
       }
     }
   }

@@ -114,7 +114,7 @@
    }
 
    .dropdown-button {
-      font-size: 18px;
+      font-size: 1.125rem;
       font-weight: 500;
 
       background: var(--secondary-button-color);
@@ -184,7 +184,7 @@
    }
 
    .dropdown-item {
-      font-size: 16px;
+      font-size: 1rem;
       font-weight: 500;
       margin: 5px;
       padding: 15px 10px;

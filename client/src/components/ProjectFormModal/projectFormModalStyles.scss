@@ -20,7 +20,7 @@
       }
 
       h1 {
-         font-size: 22px;
+         font-size: 1.375rem;
          font-weight: 600;
       }
    }
@@ -115,14 +115,14 @@
 
             .error-text {
                font-weight: 500;
-               font-size: 14px;
+               font-size: 0.875rem;
                color: var(--red-color);
             }
          }
 
          .hint {
             margin-top: 5px;
-            font-size: 14px;
+            font-size: 0.875rem;
             font-weight: 400;
             color: var(--secondary-text-color);
 
@@ -141,13 +141,13 @@
             border-radius: 14px;
 
             input {
-               font-size: 17px;
+               font-size: 1.0625rem;
                font-weight: 500;
             }
          }
 
          h3 {
-            font-size: 14px;
+            font-size: 0.875rem;
             font-weight: 500;
             color: var(--secondary-text-color);
             margin-bottom: 5px;
@@ -194,7 +194,7 @@
          position: absolute;
          right: 0;
          bottom: calc(100% + 5px);
-         font-size: 14px;
+         font-size: 0.875rem;
       }
    }
 }

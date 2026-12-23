@@ -36,7 +36,7 @@
 
           padding: 25px 20px;
           h2{
-             font-size: 18px;
+             font-size: 1.125rem;
              font-weight: 500;
              color: var(--text-color);
           }

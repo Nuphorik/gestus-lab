@@ -170,7 +170,7 @@
 
          input {
             border: none;
-            font-size: 16px;
+            font-size: 1rem;
             width: 100%;
             padding: 15px;
 
@@ -209,7 +209,7 @@
          h3 {
             color: var(--secondary-text-color);
             font-weight: 500;
-            font-size: 14px;
+            font-size: 0.875rem;
             margin-bottom: 5px;
          }
 
@@ -223,7 +223,7 @@
                width: 100%;
                text-align: left;
                font-weight: 500;
-               font-size: 16px;
+               font-size: 1rem;
 
                &:hover {
                   background-color: var(--ternary-background-color);
@@ -237,14 +237,14 @@
          h3 {
             color: var(--secondary-text-color);
             font-weight: 500;
-            font-size: 16px;
+            font-size: 1rem;
          }
       }
 
 
       .search-hint {
          color: var(--secondary-text-color);
-         font-size: 14px;
+         font-size: 0.875rem;
          font-weight: 400;
       }
    }
@@ -270,7 +270,7 @@
 
       span {
          color: var(--secondary-text-color);
-         font-size: 16px;
+         font-size: 1rem;
          font-weight: 400;
       }
 

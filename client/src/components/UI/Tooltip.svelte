@@ -50,7 +50,7 @@
       color: #fff;
       content: attr(data-tooltip);
       text-align: center;
-      font-size: 14px;
+      font-size: 0.875rem;
       line-height: 1.2;
       white-space: nowrap;
 

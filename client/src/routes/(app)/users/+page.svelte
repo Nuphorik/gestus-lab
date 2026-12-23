@@ -169,7 +169,7 @@
 
          .message {
             font-weight: 500;
-            font-size: 22px;
+            font-size: 1.375rem;
             margin-bottom: 10px;
          }
       }
@@ -194,12 +194,12 @@
 
          .text-box {
             p {
-               font-size: 20px;
+               font-size: 1.25rem;
                font-weight: 500;
 
                span {
                   color: var(--secondary-text-color);
-                  font-size: 18px;
+                  font-size: 1.125rem;
                   font-weight: 400;
                   padding-bottom: 20px;
                }
@@ -209,7 +209,7 @@
 
             .email {
                color: var(--secondary-text-color);
-               font-size: 18px;
+               font-size: 1.125rem;
                font-weight: 400;
             }
          }

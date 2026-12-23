@@ -80,7 +80,7 @@
             span {
                color: var(--secondary-text-color);
                font-weight: 500;
-               font-size: 18px;
+               font-size: 1.125rem;
             }
 
             &:hover {

@@ -379,7 +379,7 @@
       h2 {
          padding: 40px 0;
          font-weight: 400;
-         font-size: 20px;
+         font-size: 1.25rem;
          color: var(--secondary-text-color);
       }
    }
@@ -462,7 +462,7 @@
          padding-bottom: 10px;
          border-bottom: 1px solid var(--border-color);
          font-weight: 500;
-         font-size: 18px;
+         font-size: 1.125rem;
 
          .name {
             grid-column-start: 2;
@@ -507,7 +507,7 @@
          }
 
          span {
-            font-size: 18px;
+            font-size: 1.125rem;
             font-weight: 400;
          }
 

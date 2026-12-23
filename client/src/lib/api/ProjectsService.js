@@ -14,6 +14,14 @@ class ProjectsService extends ApiService{
         return this.axiosClient.get(`/api/projects/${id}`);
     }
 
+    async getTasks(id) {
+        return this.axiosClient.get(`/api/projects/${id}/tasks`);
+    }
+
+    async createTask(id, title) {
+        return this.axiosClient.post(`/api/projects/${id}/tasks`, {title});
+    }
+
     async create(projectData) {
         return this.axiosClient.post('/api/projects', projectData);
     }

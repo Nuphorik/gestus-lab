@@ -46,7 +46,7 @@
 
    .navbar {
       padding: 10px 0;
-      font-size: 18px;
+      font-size: 1.125rem;
       height: 100%;
       display: flex;
       flex-direction: column;
@@ -75,7 +75,7 @@
 
       p {
          font-weight: 500;
-         font-size: 18px;
+         font-size: 1.125rem;
          color: var(--secondary-text-color);
       }
 

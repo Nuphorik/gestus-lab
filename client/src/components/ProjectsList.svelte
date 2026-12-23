@@ -118,7 +118,7 @@
 <style lang="scss">
    .no-projects{
       padding: 20px 0;
-      font-size: 16px;
+      font-size: 1rem;
       font-weight: 500;
       text-align: center;
    }

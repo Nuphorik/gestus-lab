@@ -99,7 +99,7 @@
 
       .username {
          cursor: pointer;
-         font-size: 18px;
+         font-size: 1.125rem;
          font-weight: 500;
       }
    }

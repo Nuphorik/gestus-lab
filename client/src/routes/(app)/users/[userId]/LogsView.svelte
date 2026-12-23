@@ -59,7 +59,7 @@
 
          .title{
             font-weight: 400;
-            font-size: 18px;
+            font-size: 1.125rem;
          }
          .date{
             color: var(--secondary-text-color);

@@ -34,7 +34,7 @@
 
       .error-text {
          color: var(--red-color);
-         font-size: 16px;
+         font-size: 1rem;
          font-weight: 500;
       }
 
@@ -53,7 +53,7 @@
       span {
          color: var(--secondary-text-color);
          font-weight: 500;
-         font-size: 16px;
+         font-size: 1rem;
       }
    }
 </style>

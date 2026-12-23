@@ -6,6 +6,7 @@
     import ProjectCard from "./ProjectCard.svelte";
     import {user} from '$lib/stores/userStore.js';
     import ProjectStatisticView from "./ProjectStatisticView.svelte";
+    import TasksView from "./TasksView.svelte";
     export let data;
     $project = data;
 
@@ -19,6 +20,10 @@
         {
             title: "Files",
             component: FilesView
+        },
+        {
+            title: "Tasks",
+            component: TasksView
         }
     ];
 
@@ -35,6 +40,14 @@
 
 
 <ProjectCard></ProjectCard>
+{#if data.venue}
+    <p class="venue">
+        <strong>Venue</strong>
+        <a href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(data.venue)}`}>
+            {data.venue}
+        </a>
+    </p>
+{/if}
 
 <div class="files-wrapper">
     <div class="navigation">
@@ -47,11 +60,28 @@
         <div class="line"></div>
     </div>
     <div class="content">
-        <svelte:component this={selectedNavigation.component}/>
+        {#if selectedNavigation.component === TasksView}
+            {#key data.id}
+                <TasksView projectId={data.id}/>
+            {/key}
+        {:else}
+            <svelte:component this={selectedNavigation.component}/>
+        {/if}
     </div>
 </div>
 
 <style lang="scss">
+   .venue {
+      margin-top: 16px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px 12px;
+   }
+
+   .venue a {
+      color: var(--blue-color);
+      text-decoration: underline;
+   }
    .files-wrapper {
       display: flex;
       flex-direction: column;
@@ -87,7 +117,7 @@
             span {
                color: var(--secondary-text-color);
                font-weight: 500;
-               font-size: 18px;
+               font-size: 1.125rem;
             }
 
             &:hover {

@@ -74,12 +74,12 @@
 
       .activity {
          h1 {
-            font-size: 22px;
+            font-size: 1.375rem;
             font-weight: 500;
          }
 
          p {
-            font-size: 18px;
+            font-size: 1.125rem;
             font-weight: 400;
             color: var(--secondary-text-color);
          }

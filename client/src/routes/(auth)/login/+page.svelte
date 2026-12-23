@@ -149,7 +149,7 @@
 
       h1 {
          text-align: left;
-         font-size: 20px;
+         font-size: 1.25rem;
          font-weight: 600;
       }
 
@@ -184,7 +184,7 @@
 
          .error-text {
             color: var(--red-color);
-            font-size: 14px;
+            font-size: 0.875rem;
             font-weight: 500;
          }
 
@@ -203,7 +203,7 @@
          span {
             color: var(--secondary-text-color);
             font-weight: 500;
-            font-size: 14px;
+            font-size: 0.875rem;
          }
       }
    }

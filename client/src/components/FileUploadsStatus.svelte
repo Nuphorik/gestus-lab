@@ -76,7 +76,7 @@
             }
 
             h2 {
-               font-size: 18px;
+               font-size: 1.125rem;
                font-weight: 500;
             }
          }
@@ -110,7 +110,7 @@
             .error-status{
                margin-top: 10px;
                .error{
-                  font-size: 16px;
+                  font-size: 1rem;
                   font-weight: 400;
                   color: var(--red-color);
                }
@@ -123,19 +123,19 @@
                margin-bottom: 10px;
 
                .name {
-                  font-size: 18px;
+                  font-size: 1.125rem;
                   font-weight: 400;
                   color: var(--text-color);
                }
 
                .status {
-                  font-size: 16px;
+                  font-size: 1rem;
                   font-weight: 400;
                   color: var(--secondary-text-color);
                }
 
                .error {
-                  font-size: 16px;
+                  font-size: 1rem;
                   font-weight: 400;
                   color: var(--red-color);
                }

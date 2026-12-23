@@ -51,7 +51,7 @@
       position: relative;
 
       .label {
-         font-size: 17px;
+         font-size: 1.0625rem;
          font-weight: 500;
          width: 100%;
 
@@ -103,7 +103,7 @@
          width: 100%;
 
          .item {
-            font-size: 16px;
+            font-size: 1rem;
             font-weight: 500;
             margin: 5px;
             padding: 15px 10px 15px 10px;
