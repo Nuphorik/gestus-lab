@@ -1,0 +1,62 @@
+# Installs Copilot CLI and points it at the chosen provider.
+# provider "copilot" (default) uses the job's GITHUB_TOKEN; "openrouter" uses the given API key.
+name: AI setup
+description: Install Copilot CLI and select Copilot or OpenRouter
+inputs:
+  provider:
+    description: copilot or openrouter
+    default: copilot
+  openrouter-api-key:
+    description: OpenRouter API key (needed when provider is openrouter)
+    default: ""
+  openrouter-model:
+    description: OpenRouter model id
+    default: anthropic/claude-haiku-5.5
+  copilot-model:
+    description: Copilot model id; empty lets Copilot pick
+    default: ""
+outputs:
+  provider:
+    description: The provider in use
+    value: ${{ steps.select.outputs.provider }}
+runs:
+  using: composite
+  steps:
+    - uses: actions/setup-node@v4
+      with:
+        node-version: 22
+
+    - uses: oven-sh/setup-bun@v2
+
+    - name: Install Copilot CLI
+      shell: bash
+      run: |
+        bun add -g @github/copilot
+        echo "$HOME/.bun/bin" >> "$GITHUB_PATH"
+
+    - name: Select provider
+      id: select
+      shell: bash
+      env:
+        PROVIDER: ${{ inputs.provider }}
+        OPENROUTER_API_KEY: ${{ inputs.openrouter-api-key }}
+        OPENROUTER_MODEL: ${{ inputs.openrouter-model }}
+        COPILOT_MODEL: ${{ inputs.copilot-model }}
+      run: |
+        provider="${PROVIDER:-copilot}"
+        if [ "$provider" = "openrouter" ]; then
+          if [ -z "$OPENROUTER_API_KEY" ]; then
+            echo "::error::AI_PROVIDER=openrouter but secret OPENROUTER_API_KEY is not set"
+            exit 1
+          fi
+          {
+            echo "COPILOT_PROVIDER_TYPE=openai"
+            echo "COPILOT_PROVIDER_BASE_URL=https://openrouter.ai/api/v1"
+            echo "COPILOT_PROVIDER_API_KEY=$OPENROUTER_API_KEY"
+            echo "COPILOT_MODEL=$OPENROUTER_MODEL"
+          } >> "$GITHUB_ENV"
+        elif [ -n "$COPILOT_MODEL" ]; then
+          echo "COPILOT_MODEL=$COPILOT_MODEL" >> "$GITHUB_ENV"
+        fi
+        echo "provider=$provider" >> "$GITHUB_OUTPUT"
+        echo "Provider: $provider"

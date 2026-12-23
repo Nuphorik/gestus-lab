@@ -1,0 +1,61 @@
+# <Agent name>: add the label "<label>" to a PR.
+# <One line: what the agent does and what it posts on the PR.>
+name: <Agent name>
+
+# 1. Trigger: one label on a PR.
+on:
+  pull_request:
+    types: [labeled]
+
+permissions:
+  contents: read            # write only if the agent pushes a branch
+  pull-requests: write      # comment, review or open a PR
+  copilot-requests: write   # lets GITHUB_TOKEN call Copilot
+
+jobs:
+  agent:
+    if: github.event.label.name == '<label>'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GITHUB_TOKEN: ${{ github.token }}
+      PR: ${{ github.event.pull_request.number }}
+    steps:
+      # 2. Setup: code, toolchain, model.
+      - uses: actions/checkout@v4
+
+      # Uncomment if the agent builds or tests.
+      # - uses: actions/setup-dotnet@v4
+      #   with:
+      #     dotnet-version: 8.0.x
+
+      - id: ai
+        uses: ./.github/actions/ai-setup
+        with:
+          provider: ${{ vars.AI_PROVIDER }}
+          openrouter-api-key: ${{ secrets.OPENROUTER_API_KEY }}
+          openrouter-model: ${{ vars.OPENROUTER_MODEL || 'anthropic/claude-haiku-5.5' }}
+          copilot-model: ${{ vars.COPILOT_MODEL }}
+
+      # 3. Agent: only the tools it needs, numbered steps, an exact way to post.
+      - name: Run agent
+        run: |
+          date -u +%Y-%m-%dT%H:%M:%SZ > started_at
+          copilot --no-ask-user \
+            --allow-tool 'write(ai-comment.md)' \
+            --allow-tool 'shell(gh pr:*)' \
+            --deny-tool 'shell(gh pr merge:*)' \
+            --deny-tool 'shell(gh pr close:*)' -p "
+          You are <role> for pull request #$PR in this repository.
+          1. Read the change with: gh pr diff $PR. Read other files for context as needed.
+          2. <What to look for, and the rules to follow, e.g. REVIEW.md>
+          3. Write your result to ai-comment.md, starting with '## <Agent name>'.
+          4. Run: gh pr comment $PR --body-file ai-comment.md"
+
+      # 4. Check: fail the run if the agent posted nothing.
+      - name: Check the agent posted
+        run: |
+          since=$(cat started_at)
+          gh pr view "$PR" --json comments \
+            -q ".comments[] | select(.createdAt >= \"$since\") | .id" | grep -q .
